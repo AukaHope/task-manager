@@ -1,0 +1,33 @@
+.sort-tab {
+    width: 600px;
+    display: flex;
+    gap: 10px;
+    margin: 0 0 20px 0;;
+}
+
+.sort-tab button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    background-color: #EAF0F1;
+    color: #1e1e1e;
+    font-weight: normal;
+    transition: 0.3;
+    cursor: pointer;
+    box-shadow: 0 0 12px -2px #c4c4c4;
+}
+
+.sort-tab button:hover {
+    background-color: #cacece;
+}
+
+.sort-tab button.active {
+    background-color: #3797DA;
+    color: #fff;
+    font-weight: bold;
+}
+
+.sort-tab button.active:hover {
+    background-color: #2180c4;
+
+}

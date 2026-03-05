@@ -1,0 +1,10 @@
+.container {
+    width: 600px;
+    height: auto;
+    padding: 20px;
+    background-color: #3797DA;
+    color: #fff;
+    text-align: center;
+    border-radius: 12px;
+    font-weight: normal;
+}
