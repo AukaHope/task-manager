@@ -8,21 +8,52 @@ type TaskItemProps = {
 };
 
 function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
-  // TODO: Display task title, priority, completion status
-  // TODO: Call onToggle(task.id) when clicked
-  // TODO: Call onDelete(task.id) when delete button clicked
+  // : Display task title, priority, completion status
+  // : Call onToggle(task.id) when clicked
+  // : Call onDelete(task.id) when delete button clicked
   // Hint: Use e.stopPropagation() on delete button to prevent triggering onToggle
 
   return (
-    <div className={style["list-bar"]}>
+    <div
+      className={style["list-bar"]}
+      onClick={() => onToggle(task.id)}
+      style={{
+        borderLeft: `6px solid ${
+          task.priority === "high" ? "#E54F40" : 
+          task.priority === "medium" ? "#FFCA35" :
+          "green"
+        }`,
+        margin: "0 0 10px 0"
+      }}
+    >
       <div className={style["list-title"]}>
-        <input type="checkbox" />
-        <span>drink-water</span>
+        <input
+          type="checkbox"
+          checked={task.completed}
+          onChange={() => onToggle(task.id)}
+        />
+        <span
+        style={{
+          textDecoration: `${task.completed ? "line-through" : "none"}`,
+          color: `${task.completed ? "#535252" : "#000"}`
+        }}
+        >{task.title}</span>
       </div>
 
       <div className={style["list-manage"]}>
-        <span>🔴 High</span>
-        <button>Delete</button>
+        <span>
+          {task.priority === "high" && "🔴 High"}
+          {task.priority === "medium" && "🟡 Medium"}
+          {task.priority === "low" && "🟢 Low"}
+        </span>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete(task.id);
+          }}
+        >
+          Delete
+        </button>
       </div>
     </div>
   );
